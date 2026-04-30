@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Franklin Babu — Developer & Builder</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ═══ HOME PAGE SPECIFIC ═══ */
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    /* Video background */
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 1;
+      filter: brightness(1) saturate(1.4);
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        linear-gradient(to right, rgba(10,15,30,0.55) 20%, rgba(10,15,30,0.08) 100%),
+        linear-gradient(to top, rgba(10,15,30,0.5) 0%, transparent 25%);
+    }
+
+    /* Animated canvas background */
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    /* Gradient overlays */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 75% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(59,130,246,0.04) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 80px 32px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: heroFadeIn 0.6s 0.2s ease forwards;
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse-gold 2s ease infinite;
+    }
+    .hero-eyebrow-line {
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 8.5vw, 100px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: heroFadeIn 0.8s 0.35s ease forwards;
+    }
+    .hero-name .line2 {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(16px, 2.2vw, 20px);
+      font-weight: 400;
+      color: var(--white2);
+      margin-bottom: 36px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: heroFadeIn 0.8s 0.5s ease forwards;
+    }
+    .hero-tagline .typed-word {
+      color: var(--gold);
+      border-right: 2px solid var(--gold);
+      padding-right: 3px;
+      animation: blink-cursor 0.8s step-end infinite;
+      font-weight: 600;
+    }
+    @keyframes blink-cursor { 0%,100%{border-color:var(--gold)} 50%{border-color:transparent} }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: heroFadeIn 0.8s 0.65s ease forwards;
+    }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid;
+    }
+    .pill-gold { color: var(--gold); border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.07); }
+    .pill-blue { color: #93C5FD; border-color: rgba(147,197,253,0.3); background: rgba(147,197,253,0.06); }
+    .pill-teal { color: #5EEAD4; border-color: rgba(94,234,212,0.3); background: rgba(94,234,212,0.06); }
+    .pill-purple { color: #C4B5FD; border-color: rgba(196,181,253,0.3); background: rgba(196,181,253,0.06); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      opacity: 0;
+      animation: heroFadeIn 0.8s 0.8s ease forwards;
+    }
+
+    @keyframes heroFadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Right side — floating stat cards */
+    .hero-right {
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 2;
+      opacity: 0;
+      animation: heroFadeIn 1s 1s ease forwards;
+    }
+    @media (max-width: 1100px) { .hero-right { display: none; } }
+
+    .stat-card {
+      background: rgba(13,21,41,0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      min-width: 180px;
+      text-align: center;
+    }
+    .stat-card-num {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-card-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Scroll indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: heroFadeIn 1s 1.4s ease forwards;
+    }
+    .scroll-cue span {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted2);
+    }
+    .scroll-cue-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold-dim), transparent);
+      animation: float 2.2s ease-in-out infinite;
+    }
+
+    /* ══ PREVIEW SECTION ══ */
+    .preview { padding: 100px 0; background: var(--navy2); }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      margin-top: 60px;
+    }
+    @media (max-width: 900px) { .preview-grid { grid-template-columns: 1fr; } }
+
+    .preview-card {
+      background: rgba(13,21,41,0.6);
+      border: 1px solid var(--border2);
+      border-radius: 16px;
+      padding: 32px;
+      text-decoration: none;
+      display: block;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .preview-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .preview-card:hover {
+      border-color: var(--border);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 56px rgba(0,0,0,0.4);
+    }
+    .preview-card:hover::before { opacity: 1; }
+
+    .preview-card-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .preview-card-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; }
+    .preview-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .preview-card p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .preview-card-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.2s;
+    }
+    .preview-card:hover .preview-card-link { gap: 12px; }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <a href="index.html" class="nav-brand">Franklin<span>.</span></a>
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="connect.html" class="nav-cta">Connect</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline><source src="franklin_video.mp4" type="video/mp4"/></video>
+    <div class="hero-overlay"></div>
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          <span class="hero-eyebrow-line"></span>
+          Chennai, India &nbsp;·&nbsp; Open to Opportunities
+        </div>
+
+        <h1 class="hero-name">
+          Franklin
+          <span class="line2">Babu.</span>
+        </h1>
+
+        <p class="hero-tagline">
+          I build&nbsp;
+          <span class="typed-word" data-typed='["AI systems.","Web3 apps.","ML models.","Full-stack products.","things that matter."]'>AI systems.</span>
+        </p>
+
+        <div class="hero-pills">
+          <span class="pill pill-gold">Frontend</span>
+          <span class="pill pill-blue">Backend</span>
+          <span class="pill pill-teal">ML / AI</span>
+          <span class="pill pill-purple">Blockchain</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="projects.html" class="btn btn-gold">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M9 9h6v6H9z"/></svg>
+            View Projects
+          </a>
+          <a href="about.html" class="btn btn-outline">
+            About Me
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
+          <a href="https://github.com/Franklin1312" target="_blank" rel="noopener" class="btn btn-ghost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating stat cards -->
+    <div class="hero-right">
+      <div class="stat-card">
+        <div class="stat-card-num" data-count="10" data-suffix="">10</div>
+        <div class="stat-card-label">Repositories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num">4×</div>
+        <div class="stat-card-label">Tech Domains</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-num" data-count="2" data-suffix="">2</div>
+        <div class="stat-card-label">Live Projects</div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-cue-line"></div>
+    </div>
+  </section>
+
+  <!-- ══ PREVIEW CARDS ══ -->
+  <section class="preview">
+    <div class="container">
+      <div class="label reveal">Navigation</div>
+      <h2 class="heading-lg reveal" data-delay="100">Explore my <em>work</em></h2>
+
+      <div class="preview-grid" data-stagger>
+
+        <a href="about.html" class="preview-card reveal">
+          <div class="preview-card-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          </div>
+          <h3>About Me</h3>
+          <p>Who I am, what drives me, and how I approach building software that makes a difference.</p>
+          <span class="preview-card-link">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </span>
+        </a>
+
+        <a href="skills.html" class="preview-card reveal">
+          <div class="preview-card-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/></svg>
+          </div>
+          <h3>Skills</h3>
+          <p>My technical stack: from React PWAs and Node.js APIs to XGBoost ML models and Solidity smart contracts.</p>
+          <span class="preview-card-link">
+            View Arsenal
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </span>
+        </a>
+
+        <a href="projects.html" class="preview-card reveal">
+          <div class="preview-card-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3"/></svg>
+          </div>
+          <h3>Projects</h3>
+          <p>Real products shipped: AI-powered insuretech, blockchain supply chains, NFT ticketing and more.</p>
+          <span class="preview-card-link">
+            See Work
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 <a href="index.html">Franklin Babu</a> &nbsp;·&nbsp; Built with precision &nbsp;·&nbsp; <a href="https://github.com/Franklin1312" target="_blank">github.com/Franklin1312</a></p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+// ── Particle canvas ──
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [], W, H;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.r = Math.random() * 1.5 + 0.3;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.gold = Math.random() > 0.6;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = this.gold
+      ? `rgba(201,168,76,${this.alpha})`
+      : `rgba(200,210,240,${this.alpha * 0.5})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+// connections
+function drawLines() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 130) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(201,168,76,${0.06 * (1 - d/130)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+(function loop() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawLines();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connect — Franklin Babu</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ═══ CONNECT PAGE ═══ */
+    .connect-hero {
+      position: relative;
+      height: 55vh;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .connect-hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; filter: brightness(1) saturate(1.4); z-index: 0; }
+    .connect-hero-overlay { position: absolute; inset: 0; z-index: 0; background: linear-gradient(to right, rgba(10,15,30,.55) 20%, rgba(10,15,30,.08) 100%), linear-gradient(to top, rgba(10,15,30,.5) 0%, transparent 25%); }
+    #connect-canvas { position: absolute; inset: 0; z-index: 0; }
+    .connect-hero::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to bottom, rgba(10,15,30,0.1) 0%, rgba(10,15,30,0.4) 100%);
+    }
+    .connect-hero-content { position: relative; z-index: 2; text-align: center; width: 100%; }
+    .connect-hero-content .label { justify-content: center; animation: cFade 0.6s 0.2s ease both; }
+    .connect-hero-content .label::before { display: none; }
+    .connect-hero-content h1 { animation: cFade 0.7s 0.35s ease both; }
+    .connect-hero-content p  { animation: cFade 0.7s 0.5s ease both; }
+    @keyframes cFade { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+    /* CONNECT SECTION */
+    .connect-section { padding: 100px 0; background: var(--navy); }
+    .connect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    @media(max-width:860px){ .connect-grid{grid-template-columns:1fr; gap:56px;} }
+
+    /* LEFT — info */
+    .connect-left h2 { font-family: var(--font-display); font-size: clamp(28px,4vw,44px); font-weight: 800; color: var(--white); line-height: 1.15; margin-bottom: 20px; }
+    .connect-left h2 em { font-style: italic; color: var(--gold); }
+    .connect-left p { font-size: 16px; color: var(--white2); line-height: 1.85; margin-bottom: 28px; }
+
+    .avail-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(201,168,76,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+    .avail-dot { width: 9px; height: 9px; background: #4ADE80; border-radius: 50%; box-shadow: 0 0 10px rgba(74,222,128,0.6); animation: pulse-gold 2s ease infinite; }
+    .avail-text { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--white2); }
+
+    /* Social links — vertical list */
+    .social-list { display: flex; flex-direction: column; gap: 12px; }
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+      background: rgba(13,21,41,0.6);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .social-item:hover {
+      border-color: var(--border);
+      background: rgba(201,168,76,0.04);
+      transform: translateX(6px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .social-item:hover .social-arrow { opacity: 1; transform: translateX(0); }
+    .social-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s;
+    }
+    .social-item:hover .social-icon { transform: scale(1.06); }
+    .si-github { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); }
+    .si-linkedin { background: rgba(10,102,194,0.15); border: 1px solid rgba(10,102,194,0.25); }
+    .si-instagram { background: rgba(225,48,108,0.12); border: 1px solid rgba(225,48,108,0.22); }
+    .si-email { background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.22); }
+    .social-icon svg { width: 20px; height: 20px; }
+    .social-text { flex: 1; }
+    .social-name { font-family: var(--font-body); font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+    .social-handle { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+    .social-arrow {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all 0.25s ease;
+      color: var(--gold);
+    }
+
+    /* RIGHT — quick facts + live links */
+    .quick-card {
+      background: rgba(13,21,41,0.65);
+      border: 1px solid var(--border2);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .quick-card-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border2);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .qc-avatar {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dim), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .qc-avatar span { font-family: var(--font-display); font-size: 20px; font-weight: 900; color: var(--navy); }
+    .qc-name { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--white); }
+    .qc-role { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-top: 2px; }
+
+    .quick-card-body { padding: 24px 28px; }
+    .quick-fact { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border2); }
+    .quick-fact:last-child { border-bottom: none; }
+    .qf-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .qf-value { font-size: 13.5px; font-weight: 500; color: var(--white2); text-align: right; }
+    .qf-value a { color: var(--gold); text-decoration: none; transition: color 0.2s; }
+    .qf-value a:hover { color: var(--gold-light); }
+
+    /* Live project cards */
+    .live-projects { margin-top: 28px; }
+    .live-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .live-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(201,168,76,0.04);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .live-item:hover { border-color: var(--border); background: rgba(201,168,76,0.08); }
+    .live-item-left { display: flex; align-items: center; gap: 10px; }
+    .live-dot { width: 7px; height: 7px; background: #4ADE80; border-radius: 50%; box-shadow: 0 0 8px rgba(74,222,128,0.5); flex-shrink: 0; }
+    .live-item-name { font-size: 13px; font-weight: 600; color: var(--white); }
+    .live-item-url { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+    .live-ext { color: var(--gold); }
+    .live-ext svg { width: 14px; height: 14px; }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand">Franklin<span>.</span></a>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="connect.html" class="nav-cta">Connect</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <section class="connect-hero">
+    <video class="connect-hero-video" autoplay muted loop playsinline><source src="franklin_video.mp4" type="video/mp4"/></video>
+    <div class="connect-hero-overlay"></div>
+    <canvas id="connect-canvas"></canvas>
+    <div class="container">
+      <div class="connect-hero-content">
+        <div class="label">Let's Talk</div>
+        <h1 class="heading-xl" style="margin-bottom:20px">Get in <em>Touch.</em></h1>
+        <p class="body-lg" style="max-width:520px;margin:0 auto">Whether it's a collaboration, internship, hackathon, or just a conversation about tech — I'm always open.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT CONTENT -->
+  <section class="connect-section">
+    <div class="container">
+      <div class="connect-grid">
+
+        <!-- LEFT -->
+        <div class="reveal">
+          <div class="label" style="margin-bottom:18px">Find Me Here</div>
+          <h2>Let's build something<br><em>great together.</em></h2>
+          <p>I'm a student developer from Chennai with a bias for shipping real products. If you're working on something ambitious — or just want to geek out about ML, blockchain or startups — reach out. I respond to every message.</p>
+
+          <div class="avail-strip">
+            <div class="avail-dot"></div>
+            <span class="avail-text">Available for internships, collaborations &amp; hackathons — Chennai or remote</span>
+          </div>
+
+          <div class="social-list" data-stagger>
+
+            <!-- GitHub -->
+            <a href="https://github.com/Franklin1312" target="_blank" rel="noopener" class="social-item reveal">
+              <div class="social-icon si-github">
+                <svg viewBox="0 0 24 24" fill="#E2E8F0" stroke="none"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              </div>
+              <div class="social-text">
+                <div class="social-name">GitHub</div>
+                <div class="social-handle">github.com/Franklin1312</div>
+              </div>
+              <div class="social-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/franklin-babu-852022327/" target="_blank" rel="noopener" class="social-item reveal" data-delay="80">
+              <div class="social-icon si-linkedin">
+                <svg viewBox="0 0 24 24" fill="#2563EB"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </div>
+              <div class="social-text">
+                <div class="social-name">LinkedIn</div>
+                <div class="social-handle">franklin-babu-852022327</div>
+              </div>
+              <div class="social-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/frankhyper11" target="_blank" rel="noopener" class="social-item reveal" data-delay="160">
+              <div class="social-icon si-instagram">
+                <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                  <defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs>
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#ig)" stroke-width="1.8" fill="none"/>
+                  <circle cx="12" cy="12" r="5" stroke="url(#ig)" stroke-width="1.8" fill="none"/>
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="url(#ig)"/>
+                </svg>
+              </div>
+              <div class="social-text">
+                <div class="social-name">Instagram</div>
+                <div class="social-handle">@frankhyper11</div>
+              </div>
+              <div class="social-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:franklinbabu785@gmail.com" class="social-item reveal" data-delay="240">
+              <div class="social-icon si-email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+              </div>
+              <div class="social-text">
+                <div class="social-name">Email</div>
+                <div class="social-handle">franklinbabu785@gmail.com</div>
+              </div>
+              <div class="social-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="reveal" data-delay="120">
+          <div class="quick-card">
+            <div class="quick-card-header">
+              <div class="qc-avatar"><span>FB</span></div>
+              <div>
+                <div class="qc-name">Franklin Babu</div>
+                <div class="qc-role">Full Stack · ML · Blockchain</div>
+              </div>
+            </div>
+            <div class="quick-card-body">
+              <div class="quick-fact">
+                <span class="qf-label">Location</span>
+                <span class="qf-value">Chennai, India 🇮🇳</span>
+              </div>
+              <div class="quick-fact">
+                <span class="qf-label">Status</span>
+                <span class="qf-value" style="color:#4ADE80">Open to opportunities</span>
+              </div>
+              <div class="quick-fact">
+                <span class="qf-label">GitHub</span>
+                <span class="qf-value"><a href="https://github.com/Franklin1312" target="_blank">Franklin1312</a></span>
+              </div>
+              <div class="quick-fact">
+                <span class="qf-label">Email</span>
+                <span class="qf-value"><a href="mailto:franklinbabu785@gmail.com">franklinbabu785@gmail.com</a></span>
+              </div>
+              <div class="quick-fact">
+                <span class="qf-label">Repos</span>
+                <span class="qf-value">10 public</span>
+              </div>
+              <div class="quick-fact">
+                <span class="qf-label">Domains</span>
+                <span class="qf-value">Frontend, Backend, ML/AI, Web3</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-projects" style="margin-top:24px">
+            <div class="live-title">Live Projects</div>
+            <a href="https://kavach-sage-iota.vercel.app/" target="_blank" rel="noopener" class="live-item">
+              <div class="live-item-left">
+                <div class="live-dot"></div>
+                <div>
+                  <div class="live-item-name">KAVACH</div>
+                  <div class="live-item-url">kavach-sage-iota.vercel.app</div>
+                </div>
+              </div>
+              <div class="live-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg></div>
+            </a>
+            <a href="https://supply-chain-tau.vercel.app" target="_blank" rel="noopener" class="live-item">
+              <div class="live-item-left">
+                <div class="live-dot"></div>
+                <div>
+                  <div class="live-item-name">AgriChain</div>
+                  <div class="live-item-url">supply-chain-tau.vercel.app</div>
+                </div>
+              </div>
+              <div class="live-ext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg></div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 <a href="index.html">Franklin Babu</a> &nbsp;·&nbsp; Chennai, India &nbsp;·&nbsp; <a href="mailto:franklinbabu785@gmail.com">franklinbabu785@gmail.com</a></p>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script>
+// Ripple canvas for connect page
+(function(){
+  const c = document.getElementById('connect-canvas');
+  const ctx = c.getContext('2d');
+  let W, H, rings = [], t = 0;
+  function resize(){ W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; }
+  resize(); window.addEventListener('resize', resize);
+  const cx = () => W/2, cy = () => H/2;
+  for(let i=0;i<5;i++) rings.push({ r: i*80, maxR: 500, speed: 0.5+i*0.2, alpha: 0 });
+  (function loop(){
+    ctx.clearRect(0,0,W,H); t+=0.008;
+    rings.forEach((ring,i)=>{
+      ring.r += ring.speed;
+      if(ring.r > ring.maxR){ ring.r = 0; }
+      const a = Math.max(0, 0.18 * (1 - ring.r/ring.maxR));
+      ctx.beginPath(); ctx.arc(cx(), cy(), ring.r, 0, Math.PI*2);
+      ctx.strokeStyle = `rgba(201,168,76,${a})`; ctx.lineWidth = 1.2; ctx.stroke();
+    });
+    // floating particles
+    for(let i=0;i<12;i++){
+      const px = cx() + Math.cos(t*0.6+i*0.52)*W*0.35;
+      const py = cy() + Math.sin(t*0.4+i*0.8)*H*0.32;
+      ctx.beginPath(); ctx.arc(px, py, 1.5, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(201,168,76,${0.15+0.12*Math.sin(t+i)})`; ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>

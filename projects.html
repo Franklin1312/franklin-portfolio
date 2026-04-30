@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects — Franklin Babu</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .projects-hero{position:relative;height:58vh;min-height:400px;display:flex;align-items:center;overflow:hidden;background:var(--navy)}
+    .proj-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;filter:brightness(1) saturate(1.4);z-index:0}
+    .proj-hero-overlay{position:absolute;inset:0;z-index:0;background:linear-gradient(to right,rgba(10,15,30,.55) 20%,rgba(10,15,30,.08) 100%),linear-gradient(to top,rgba(10,15,30,.5) 0%,transparent 25%)}
+    #proj-canvas{position:absolute;inset:0;z-index:0}
+    .projects-hero::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(10,15,30,.1) 0%,rgba(10,15,30,.4) 100%)}
+    .projects-hero-content{position:relative;z-index:2}
+    .projects-hero-content .label{animation:pFade .6s .2s ease both}
+    .projects-hero-content h1{animation:pFade .7s .35s ease both}
+    .projects-hero-content p{animation:pFade .7s .5s ease both}
+    @keyframes pFade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .projects-section{padding:100px 0;background:var(--navy)}
+    .project-featured{background:rgba(13,21,41,.7);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:32px;display:grid;grid-template-columns:1fr 1fr;min-height:380px;transition:box-shadow .3s}
+    .project-featured:hover{box-shadow:0 32px 80px rgba(0,0,0,.5)}
+    @media(max-width:880px){.project-featured{grid-template-columns:1fr}}
+    .proj-feat-visual{position:relative;overflow:hidden;min-height:280px}
+    .proj-feat-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .proj-feat-visual canvas{position:absolute;inset:0;width:100%;height:100%}
+    .proj-feat-visual-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.04),rgba(10,15,30,.3));display:flex;align-items:center;justify-content:center}
+    .proj-feat-badge-big{font-family:var(--font-display);font-size:clamp(56px,8vw,88px);font-weight:900;color:rgba(201,168,76,.12);letter-spacing:-.04em;user-select:none;text-align:center;line-height:1}
+    .proj-feat-body{padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+    @media(max-width:880px){.proj-feat-body{padding:32px 28px}}
+    .proj-feat-tag{margin-bottom:16px}
+    .proj-feat-title{font-family:var(--font-display);font-size:clamp(24px,3vw,34px);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:16px}
+    .proj-feat-desc{font-size:14.5px;color:var(--white2);line-height:1.8;margin-bottom:24px}
+    .proj-feat-stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+    .proj-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+    @media(max-width:480px){.projects-grid{grid-template-columns:1fr}}
+    .proj-card{background:rgba(13,21,41,.65);border:1px solid var(--border2);border-radius:18px;overflow:hidden;transition:all .32s ease;display:flex;flex-direction:column}
+    .proj-card:hover{border-color:var(--border);transform:translateY(-6px);box-shadow:0 28px 64px rgba(0,0,0,.45)}
+    .proj-card-top{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .proj-card-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+    .proj-card:hover .proj-card-top img{transform:scale(1.06)}
+    .proj-card-top-label{font-family:var(--font-display);font-size:48px;font-weight:900;opacity:.1;color:var(--gold);user-select:none;z-index:1;position:relative}
+    .proj-card-body{padding:24px 26px 28px;flex:1;display:flex;flex-direction:column}
+    .proj-card-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .proj-card-title{font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--white);margin-bottom:10px;line-height:1.25}
+    .proj-card-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:18px;flex:1}
+    .proj-card-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+    .proj-card-links{display:flex;gap:10px;margin-top:auto}
+    .tag-sm{font-family:var(--font-mono);font-size:10px;padding:3px 10px;border-radius:4px;border:1px solid}
+    .ts-gold{color:var(--gold);border-color:rgba(201,168,76,.25);background:rgba(201,168,76,.06)}
+    .ts-blue{color:#93C5FD;border-color:rgba(147,197,253,.2);background:rgba(147,197,253,.05)}
+    .ts-teal{color:#5EEAD4;border-color:rgba(94,234,212,.2);background:rgba(94,234,212,.05)}
+    .ts-purple{color:#C4B5FD;border-color:rgba(196,181,253,.2);background:rgba(196,181,253,.05)}
+    .ts-rose{color:#FCA5A5;border-color:rgba(252,165,165,.2);background:rgba(252,165,165,.05)}
+    .bg-gold-faint{background:linear-gradient(135deg,rgba(201,168,76,.06),rgba(13,21,41,.8))}
+    .bg-blue-faint{background:linear-gradient(135deg,rgba(59,130,246,.06),rgba(13,21,41,.8))}
+    .bg-teal-faint{background:linear-gradient(135deg,rgba(20,184,166,.06),rgba(13,21,41,.8))}
+    .bg-purple-faint{background:linear-gradient(135deg,rgba(139,92,246,.06),rgba(13,21,41,.8))}
+    .bg-rose-faint{background:linear-gradient(135deg,rgba(244,63,94,.06),rgba(13,21,41,.8))}
+    .bg-green-faint{background:linear-gradient(135deg,rgba(34,197,94,.06),rgba(13,21,41,.8))}
+    .icon-link{width:36px;height:36px;border:1px solid var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .2s;flex-shrink:0}
+    .icon-link:hover{border-color:var(--border);background:rgba(201,168,76,.08)}
+    .icon-link svg{width:15px;height:15px}
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-brand">Franklin<span>.</span></a>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="connect.html" class="nav-cta">Connect</a></li>
+  </ul>
+</nav>
+<div class="page">
+  <section class="projects-hero">
+    <video class="proj-hero-video" autoplay muted loop playsinline><source src="franklin_video.mp4" type="video/mp4"/></video>
+    <div class="proj-hero-overlay"></div>
+    <canvas id="proj-canvas"></canvas>
+    <div class="container">
+      <div class="projects-hero-content">
+        <div class="label">My Work</div>
+        <h1 class="heading-xl" style="margin-bottom:20px">Projects &amp;<br><em>Shipped Products.</em></h1>
+        <p class="body-lg" style="max-width:540px">Real systems. Live deployments. 7 projects across AI, blockchain, and full-stack development.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section">
+    <div class="container">
+      <!-- KAVACH FEATURED -->
+      <div class="label reveal" style="margin-bottom:24px">Flagship Project</div>
+      <div class="project-featured reveal" data-delay="80">
+        <div class="proj-feat-visual">
+          <img src="img/kavach.png" alt="KAVACH Dashboard"/>
+          <canvas id="kavach-canvas"></canvas>
+          <div class="proj-feat-visual-overlay"><div class="proj-feat-badge-big">KAVACH</div></div>
+        </div>
+        <div class="proj-feat-body">
+          <div class="proj-feat-tag"><span class="badge badge-gold"><span class="badge-dot"></span> Live on Vercel</span></div>
+          <h2 class="proj-feat-title">KAVACH — AI Parametric Income Shield for India's Gig Workers</h2>
+          <p class="proj-feat-desc">Production insure-tech protecting 12M+ gig delivery workers. Stacked ML ensemble (Digital Income Twin), 7-layer fraud engine with GPS + PPCS scoring, multi-source parametric triggers across 16 Indian cities, automated Razorpay UPI payouts, Ethereum Sepolia blockchain audit trail, and a Claude-powered multilingual PWA chatbot.</p>
+          <div class="proj-feat-stack">
+            <span class="tag-sm ts-gold">React PWA</span><span class="tag-sm ts-blue">Node.js</span><span class="tag-sm ts-teal">FastAPI</span><span class="tag-sm ts-teal">XGBoost</span><span class="tag-sm ts-purple">Solidity</span><span class="tag-sm ts-blue">MongoDB</span><span class="tag-sm ts-gold">Claude API</span><span class="tag-sm ts-rose">Razorpay</span>
+          </div>
+          <div class="proj-actions">
+            <a href="https://kavach-sage-iota.vercel.app/" target="_blank" rel="noopener" class="btn btn-gold" style="font-size:13px;padding:12px 22px">Live Demo</a>
+            <a href="https://github.com/Franklin1312/KAVACH" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:13px;padding:12px 22px">Source Code</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL PROJECTS GRID -->
+      <div class="label reveal" style="margin-top:72px;margin-bottom:24px">All Projects</div>
+      <div class="projects-grid">
+
+        <!-- AgriChain -->
+        <div class="proj-card reveal">
+          <div class="proj-card-top"><img src="img/agrichain.png" alt="AgriChain"/></div>
+          <div class="proj-card-body">
+            <div class="proj-card-badges"><span class="badge badge-blue">Blockchain</span><span class="badge badge-green"><span class="badge-dot"></span>Live</span></div>
+            <div class="proj-card-title">AgriChain — Blockchain Supply Chain</div>
+            <div class="proj-card-desc">Decentralised agricultural supply chain on Ethereum Sepolia. Solidity smart contracts with OpenZeppelin AccessControl, role-based permissions, automated payment distribution, QR code traceability, and MetaMask Web3 integration.</div>
+            <div class="proj-card-stack"><span class="tag-sm ts-purple">Solidity</span><span class="tag-sm ts-purple">Hardhat</span><span class="tag-sm ts-blue">Ethers.js</span><span class="tag-sm ts-gold">QRCode.js</span></div>
+            <div class="proj-card-links">
+              <a href="https://supply-chain-tau.vercel.app" target="_blank" class="btn btn-gold" style="font-size:12px;padding:9px 18px">Live Demo</a>
+              <a href="https://github.com/Franklin1312/Supply_Chain" target="_blank" class="icon-link"><svg viewBox="0 0 24 24" fill="var(--white2)"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- GhostSpecies -->
+        <div class="proj-card reveal" data-delay="60">
+          <div class="proj-card-top"><img src="img/ghostspecies.png" alt="GhostSpecies"/></div>
+          <div class="proj-card-body">
+            <div class="proj-card-badges"><span class="badge badge-gold">JavaScript</span><span class="badge badge-blue">MIT</span></div>
+            <div class="proj-card-title">GhostSpecies</div>
+            <div class="proj-card-desc">A JavaScript-based application exploring creative development patterns. Built with modern ES6+ practices and clean architecture principles.</div>
+            <div class="proj-card-stack"><span class="tag-sm ts-gold">JavaScript</span><span class="tag-sm ts-blue">Node.js</span></div>
+            <div class="proj-card-links">
+              <a href="https://github.com/Franklin1312/GhostSpecies" target="_blank" class="btn btn-outline" style="font-size:12px;padding:9px 18px">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- NagarSeva -->
+        <div class="proj-card reveal" data-delay="120">
+          <div class="proj-card-top"><img src="img/nagarseva.png" alt="NagarSeva"/></div>
+          <div class="proj-card-body">
+            <div class="proj-card-badges"><span class="badge badge-gold">Full Stack</span><span class="badge badge-green"><span class="badge-dot"></span>Live</span></div>
+            <div class="proj-card-title">NagarSeva — Civic Tech Platform</div>
+            <div class="proj-card-desc">A hackathon project building a civic engagement platform for urban governance. Enables citizens to report issues and track resolutions. Deployed on Vercel.</div>
+            <div class="proj-card-stack"><span class="tag-sm ts-gold">JavaScript</span><span class="tag-sm ts-blue">Node.js</span><span class="tag-sm ts-blue">MongoDB</span></div>
+            <div class="proj-card-links">
+              <a href="https://hackathon-two-lovat.vercel.app" target="_blank" class="btn btn-gold" style="font-size:12px;padding:9px 18px">Live Demo</a>
+              <a href="https://github.com/Franklin1312/nagarseva" target="_blank" class="icon-link"><svg viewBox="0 0 24 24" fill="var(--white2)"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ChainPass -->
+        <div class="proj-card reveal" data-delay="180">
+          <div class="proj-card-top"><img src="img/chainpass.png" alt="ChainPass"/></div>
+          <div class="proj-card-body">
+            <div class="proj-card-badges"><span class="badge badge-blue">Blockchain</span><span class="badge badge-gold">NFT</span></div>
+            <div class="proj-card-title">ChainPass — NFT Ticketing</div>
+            <div class="proj-card-desc">Decentralized NFT-based ticketing platform built on blockchain. Enables secure minting, resale, and QR-based event verification with tamper-proof ownership.</div>
+            <div class="proj-card-stack"><span class="tag-sm ts-purple">Solidity</span><span class="tag-sm ts-purple">Ethereum</span><span class="tag-sm ts-blue">Ethers.js</span><span class="tag-sm ts-gold">NFT</span></div>
+            <div class="proj-card-links">
+              <a href="https://github.com/Franklin1312/ChainPass" target="_blank" class="btn btn-outline" style="font-size:12px;padding:9px 18px">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- VotingDapp -->
+        <div class="proj-card reveal" data-delay="240">
+          <div class="proj-card-top"><img src="img/votingdapp.png" alt="VotingDapp"/></div>
+          <div class="proj-card-body">
+            <div class="proj-card-badges"><span class="badge badge-blue">Web3</span><span class="badge badge-gold">DApp</span></div>
+            <div class="proj-card-title">VotingDapp — Decentralized Elections</div>
+            <div class="proj-card-desc">Election voting system built on Web3/blockchain. Transparent, immutable vote recording with smart contract-based candidate management and result tallying.</div>
+            <div class="proj-card-stack"><span class="tag-sm ts-purple">Solidity</span><span class="tag-sm ts-purple">Ethereum</span><span class="tag-sm ts-blue">Web3.js</span></div>
+            <div class="proj-card-links">
+              <a href="https://github.com/Franklin1312/VotingDapp" target="_blank" class="btn btn-outline" style="font-size:12px;padding:9px 18px">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+        <!-- Knockout Games -->
+        <div class="proj-card reveal" data-delay="480">
+          <div class="proj-card-top"><img src="img/knockout.png" alt="Knockout Games"/></div>
+          <div class="proj-card-body">
+            <div class="proj-card-badges"><span class="badge badge-gold">Python</span><span class="badge badge-blue">First Project</span></div>
+            <div class="proj-card-title">Knockout Games</div>
+            <div class="proj-card-desc">The origin story. A Single Elimination Bracket game built in 12th grade with two friends. Pure Python — the project that started everything.</div>
+            <div class="proj-card-stack"><span class="tag-sm ts-teal">Python</span><span class="tag-sm ts-teal">Game Logic</span></div>
+            <div class="proj-card-links">
+              <a href="https://github.com/Franklin1312/knockout-games-first-project-" target="_blank" class="btn btn-outline" style="font-size:12px;padding:9px 18px">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+<footer class="footer"><div class="container"><p>&copy; 2026 <a href="index.html">Franklin Babu</a> &nbsp;&middot;&nbsp; Chennai, India &nbsp;&middot;&nbsp; <a href="https://github.com/Franklin1312" target="_blank">GitHub</a></p></div></footer>
+<script src="main.js"></script>
+<script>
+(function(){
+  const c=document.getElementById('proj-canvas'),ctx=c.getContext('2d');let W,H,t=0;
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  function loop(){ctx.clearRect(0,0,W,H);t+=.008;
+    for(let i=0;i<6;i++){ctx.beginPath();const amp=30+i*14,freq=.004+i*.001,phase=t+i*.9,y0=H*(.2+i*.13);
+      for(let x=0;x<=W;x+=3){const y=y0+amp*Math.sin(freq*x+phase)+amp*.5*Math.sin(freq*2*x-phase*.7);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+      ctx.strokeStyle=`rgba(201,168,76,${.04+i*.01})`;ctx.lineWidth=1;ctx.stroke()}
+    requestAnimationFrame(loop)}loop()})();
+(function(){
+  const c=document.getElementById('kavach-canvas');if(!c)return;const ctx=c.getContext('2d');let W,H,nodes=[],t=0;
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;nodes=[];for(let i=0;i<30;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,r:Math.random()*2+1,p:Math.random()*Math.PI*2})}
+  resize();window.addEventListener('resize',resize);
+  (function loop(){ctx.clearRect(0,0,W,H);t+=.02;
+    nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;n.p+=.03;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=`rgba(201,168,76,${.25+.2*Math.sin(n.p)})`;ctx.fill()});
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<90){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(201,168,76,${.08*(1-d/90)})`;ctx.lineWidth=.6;ctx.stroke()}}
+    requestAnimationFrame(loop)})()})();
+</script>
+</body>
+</html>
