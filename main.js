@@ -2,6 +2,10 @@
 //  FRANKLIN BABU PORTFOLIO — Shared Scripts
 // ═══════════════════════════════════════════
 
+// Vercel Web Analytics
+import { inject } from '@vercel/analytics';
+inject();
+
 document.addEventListener('DOMContentLoaded', () => {
 
   // ── Active nav link ──
